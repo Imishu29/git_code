@@ -129,4 +129,8 @@
  * A: git add → moves files to staging area
  *    git commit → saves staged changes to repository
  * 
+ * U (untarcked)
+ * A (Added In Index)
+ * M (Modified)
+ * 
  */
