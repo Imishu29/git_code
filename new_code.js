@@ -1,13 +1,132 @@
-// this is my new js code 
-
 /**
- * git is built by Linus Torvalds the creator of the Linux operating system kernel. He developed it in April 2005 to manage the development of the Linux kernel after the team faced licensing issues with their previous proprietary system, BitKeeper.
- * git init - first git cmd so that folder init and .git file add in folder so that git start tracking the folder 
- * .git File Remain hidden , to view to ls -a in git bash (ls) is a linux cmd -a(means all file)
- * The file after this come up with U (untracked)
- * To track this file have to add it in git .
- * one can add file one by one git add new_code , to add all file by one go we do git add .
- * After Adding file the gose in index of .git file . A means (added in index) go inside .git then do cat index
- * but git don't want to u go that internal , this thing that all file that u add git save inside itself
- * to view in good way to git status
- */ 
+ * ============================================
+ *         GIT - VERSION CONTROL SYSTEM
+ * ============================================
+ * 
+ * 🧑‍💻 CREATOR & HISTORY
+ * ----------------------
+ * • Created by: Linus Torvalds (also creator of Linux kernel)
+ * • Created on: April 2005
+ * • Reason: Licensing issues with BitKeeper (previous proprietary system)
+ * • Purpose: To manage Linux kernel development
+ * 
+ * 
+ * ============================================
+ *         BASIC GIT COMMANDS & CONCEPTS
+ * ============================================
+ * 
+ * 📁 1. INITIALIZING A REPOSITORY
+ * --------------------------------
+ * Command: git init
+ * 
+ * What happens:
+ *   → Creates a hidden ".git" folder in your project
+ *   → Git starts tracking changes in this folder
+ *   → To see hidden files: ls -a (Linux command, -a = all files)
+ * 
+ * 
+ * 📝 2. FILE TRACKING STATUS
+ * ---------------------------
+ * U = Untracked (file not yet added to git)
+ * A = Added (file staged/added to index)
+ * M = Modified (tracked file has changes)
+ * 
+ * 
+ * ➕ 3. ADDING FILES (STAGING)
+ * -----------------------------
+ * Command: git add <filename>    → Add single file
+ * Command: git add .             → Add ALL files at once
+ * 
+ * What happens:
+ *   → Files move to "staging area" (index inside .git folder)
+ *   → To view index internally: cd .git → cat index
+ *   → Better way to check: git status
+ * 
+ * 
+ * ✅ 4. COMMITTING CHANGES
+ * -------------------------
+ * Command: git commit -m "your message"
+ * 
+ * What happens:
+ *   → Git generates a unique HASH CODE for each commit
+ *   → Hash = Your Code + SHA-1 Algorithm
+ * 
+ * 💡 Important:
+ *   → If you commit same content again, hash will be SAME
+ *   → Git compares new hash with existing hash
+ *   → If match found → "nothing to commit" message appears
+ * 
+ * 
+ * 📊 5. CHECKING STATUS & LOGS
+ * -----------------------------
+ * Command: git status        → Shows current state of files
+ * Command: git log           → Shows complete commit history
+ * Command: git log --oneline → Shows short commit ID & message
+ * 
+ * 
+ * ============================================
+ *         GIT INTERNAL ARCHITECTURE
+ * ============================================
+ * 
+ * 🔗 DATA STRUCTURE USED: LINKED LIST
+ * ------------------------------------
+ * 
+ *   [Commit 1] ←── [Commit 2] ←── [Commit 3] ←── HEAD (master/main)
+ *       ↑              ↑              ↑
+ *     hash1          hash2          hash3
+ * 
+ * • Each commit points to its parent commit
+ * • HEAD pointer → Points to current/latest commit
+ * • master/main → Default branch name
+ * 
+ * 
+ * ============================================
+ *         QUICK REFERENCE CHEAT SHEET
+ * ============================================
+ * 
+ * | Command              | Purpose                        |
+ * |----------------------|--------------------------------|
+ * | git init             | Initialize repository          |
+ * | git add <file>       | Stage single file              |
+ * | git add .            | Stage all files                |
+ * | git status           | Check file status              |
+ * | git commit -m "msg"  | Commit with message            |
+ * | git log              | View commit history            |
+ * | git log --oneline    | View short commit history      |
+ * | ls -a                | View hidden files (like .git)  |
+ * 
+ * 
+ * ============================================
+ *         WORKFLOW DIAGRAM
+ * ============================================
+ * 
+ *   WORKING DIRECTORY    STAGING AREA    LOCAL REPOSITORY
+ *   (Your Files)         (Index)         (Commits)
+ *         |                  |                |
+ *         |--- git add ----->|                |
+ *         |                  |--- git commit->|
+ *         |                  |                |
+ *         |<----------- git checkout ---------|
+ * 
+ * 
+ * ============================================
+ *         INTERVIEW TIPS 💡
+ * ============================================
+ * 
+ * Q: Why was Git created?
+ * A: Linus Torvalds created Git in 2005 due to licensing 
+ *    issues with BitKeeper for Linux kernel development.
+ * 
+ * Q: What data structure does Git use?
+ * A: Git uses a Linked List structure where each commit 
+ *    points to its parent. HEAD points to the latest commit.
+ * 
+ * Q: What is a Git hash?
+ * A: A unique identifier generated using SHA-1 algorithm 
+ *    based on commit content. Same content = Same hash.
+ * 
+ * Q: Difference between git add and git commit?
+ * A: git add → moves files to staging area
+ *    git commit → saves staged changes to repository
+ * 
+ */
