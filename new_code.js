@@ -92,7 +92,7 @@
  * | git status           | Check file status              |
  * | git commit -m "msg"  | Commit with message  
  *  Short cmd of git add and commit
- * git commit -am "updated data"          |
+ * git commit -am "updated data"  (for alreadt created file ) , new file git add needed       |
  * | git log              | View commit history            |
  * | git log --oneline    | View short commit history      |
  * | ls -a                | View hidden files (like .git)  |
