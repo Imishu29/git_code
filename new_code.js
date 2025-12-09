@@ -65,6 +65,145 @@
  * 
  * 
  * ============================================
+ *      ⏪ GOING BACK TO PREVIOUS COMMITS
+ *         (HEAD Movement & Reset)
+ * ============================================
+ * 
+ * 🎯 SCENARIO: You want to go back to old commit and DELETE new commits
+ * 
+ * 
+ * 📌 BEFORE RESET:
+ * ----------------
+ *   [Commit 1] ←── [Commit 2] ←── [Commit 3] ←── HEAD (master)
+ *     abc123         def456         ghi789
+ *                                      ↑
+ *                                 (Current Position)
+ * 
+ * 
+ * 🔥 METHOD 1: git reset --hard (DANGEROUS - Deletes Everything)
+ * ---------------------------------------------------------------
+ * 
+ * Command: git reset --hard <commit-hash>
+ * Example: git reset --hard def456
+ * 
+ * 📌 AFTER RESET:
+ *   [Commit 1] ←── [Commit 2] ←── HEAD (master)
+ *     abc123         def456
+ *                      ↑
+ *               (New HEAD Position)
+ *               
+ *   [Commit 3] → ❌ DELETED PERMANENTLY!
+ *     ghi789
+ * 
+ * ⚠️ WARNING: 
+ *   → Commit 3 is GONE FOREVER
+ *   → All changes in working directory also DELETED
+ *   → USE WITH CAUTION!
+ * 
+ * 
+ * 🔄 METHOD 2: git reset --soft (Safe - Keeps Changes)
+ * -----------------------------------------------------
+ * 
+ * Command: git reset --soft <commit-hash>
+ * Example: git reset --soft def456
+ * 
+ * What happens:
+ *   → HEAD moves to old commit
+ *   → New commits are removed from history
+ *   → BUT changes are kept in STAGING AREA
+ *   → You can re-commit if needed
+ * 
+ * 
+ * 📝 METHOD 3: git reset --mixed (Default - Keeps in Working Dir)
+ * ----------------------------------------------------------------
+ * 
+ * Command: git reset --mixed <commit-hash>
+ * OR just: git reset <commit-hash>
+ * 
+ * What happens:
+ *   → HEAD moves to old commit
+ *   → Changes are kept in WORKING DIRECTORY (unstaged)
+ *   → You need to git add again if you want to commit
+ * 
+ * 
+ * ============================================
+ *         RESET OPTIONS COMPARISON
+ * ============================================
+ * 
+ * | Option   | HEAD Moves | Staging Area | Working Directory |
+ * |----------|------------|--------------|-------------------|
+ * | --soft   | ✅ Yes     | ✅ Keeps     | ✅ Keeps          |
+ * | --mixed  | ✅ Yes     | ❌ Clears    | ✅ Keeps          |
+ * | --hard   | ✅ Yes     | ❌ Clears    | ❌ Clears         |
+ * 
+ * 
+ * ============================================
+ *      🛠️ STEP-BY-STEP: DELETE FUTURE COMMITS
+ * ============================================
+ * 
+ * GOAL: Go to Commit 2 and DELETE Commit 3 permanently
+ * 
+ * Step 1: Check commit history
+ *         git log --oneline
+ *         
+ *         Output:
+ *         ghi789 (HEAD -> master) third commit
+ *         def456 second commit
+ *         abc123 first commit
+ * 
+ * Step 2: Copy the hash of commit you want to go to (def456)
+ * 
+ * Step 3: Reset to that commit
+ *         git reset --hard def456
+ * 
+ * Step 4: Verify
+ *         git log --oneline
+ *         
+ *         Output:
+ *         def456 (HEAD -> master) second commit
+ *         abc123 first commit
+ *         
+ *         → Commit 3 is GONE! ✅
+ * 
+ * 
+ * ============================================
+ *      🌐 FORCE PUSH TO REMOTE (After Reset)
+ * ============================================
+ * 
+ * If you already pushed commits to GitHub/remote:
+ * 
+ * Command: git push --force
+ * OR:      git push -f
+ * OR:      git push origin master --force
+ * 
+ * ⚠️ WARNING: 
+ *   → This rewrites remote history
+ *   → Other team members will have conflicts
+ *   → Only do this if you're SURE!
+ * 
+ * 
+ * ============================================
+ *         VISUAL DIAGRAM OF RESET
+ * ============================================
+ * 
+ * 🔴 BEFORE:
+ * 
+ *   Working Dir     Staging      Repository
+ *       |              |              |
+ *       |              |         [C1]←[C2]←[C3]←HEAD
+ *       |              |              |
+ * 
+ * 
+ * 🟢 AFTER git reset --hard C2:
+ * 
+ *   Working Dir     Staging      Repository
+ *   (cleaned)       (cleaned)        |
+ *       |              |         [C1]←[C2]←HEAD
+ *       |              |              |
+ *                                [C3] ❌ DELETED
+ * 
+ * 
+ * ============================================
  *         GIT INTERNAL ARCHITECTURE
  * ============================================
  * 
@@ -84,18 +223,21 @@
  *         QUICK REFERENCE CHEAT SHEET
  * ============================================
  * 
- * | Command              | Purpose                        |
- * |----------------------|--------------------------------|
- * | git init             | Initialize repository          |
- * | git add <file>       | Stage single file              |
- * | git add .            | Stage all files                |
- * | git status           | Check file status              |
- * | git commit -m "msg"  | Commit with message  
- *  Short cmd of git add and commit
- * git commit -am "updated data"  (for alreadt created file ) , new file git add needed       |
- * | git log              | View commit history            |
- * | git log --oneline    | View short commit history      |
- * | ls -a                | View hidden files (like .git)  |
+ * | Command                      | Purpose                           |
+ * |------------------------------|-----------------------------------|
+ * | git init                     | Initialize repository             |
+ * | git add <file>               | Stage single file                 |
+ * | git add .                    | Stage all files                   |
+ * | git status                   | Check file status                 |
+ * | git commit -m "msg"          | Commit with message               |
+ * | git commit -am "msg"         | Add + Commit (existing files)     |
+ * | git log                      | View commit history               |
+ * | git log --oneline            | View short commit history         |
+ * | ls -a                        | View hidden files (like .git)     |
+ * | git reset --soft <hash>      | Go back, keep staged changes      |
+ * | git reset --mixed <hash>     | Go back, keep working dir changes |
+ * | git reset --hard <hash>      | Go back, DELETE everything        |
+ * | git push --force             | Force push to remote              |
  * 
  * 
  * ============================================
@@ -109,6 +251,9 @@
  *         |                  |--- git commit->|
  *         |                  |                |
  *         |<----------- git checkout ---------|
+ *         |                  |                |
+ *         |<---------- git reset --hard ------|  (Deletes all)
+ *         |                  |<-- git reset --|  (--soft/--mixed)
  * 
  * 
  * ============================================
@@ -131,8 +276,179 @@
  * A: git add → moves files to staging area
  *    git commit → saves staged changes to repository
  * 
- * U (untarcked)
- * A (Added In Index)
- * M (Modified)
+ * Q: How to delete future commits and go back?
+ * A: Use git reset --hard <commit-hash>
+ *    This moves HEAD to old commit and deletes newer commits.
+ * 
+ * Q: Difference between reset --soft, --mixed, --hard?
+ * A: --soft  → Keeps changes staged
+ *    --mixed → Keeps changes unstaged (default)
+ *    --hard  → Deletes everything permanently
+ * 
+ * 
+ * ============================================
+ *         FILE STATUS SYMBOLS
+ * ============================================
+ * 
+ * U (Untracked)  → New file, git doesn't know about it
+ * A (Added)      → File added to staging/index
+ * M (Modified)   → Tracked file has been changed
+ * D (Deleted)    → File has been deleted
+ * R (Renamed)    → File has been renamed
+ * 
+ */
+/**
+ * ============================================
+ *    ⏪ GO BACK WITHOUT DELETING COMMITS
+ * ============================================
+ * 
+ * 🎯 SCENARIO: Sirf purane commit pe jana hai, delete nahi karna
+ * 
+ * 
+ * ============================================
+ *         METHOD 1: git checkout (BEST WAY)
+ * ============================================
+ * 
+ * Command: git checkout <commit-hash>
+ * Example: git checkout def456
+ * 
+ * 📌 BEFORE:
+ *   [C1] ←── [C2] ←── [C3] ←── HEAD (master)
+ *   abc123   def456   ghi789
+ *                        ↑
+ *                   (Current)
+ * 
+ * 📌 AFTER checkout def456:
+ *   [C1] ←── [C2] ←── [C3] ←── master
+ *   abc123   def456   ghi789
+ *              ↑
+ *            HEAD (detached)
+ * 
+ * ✅ Commit 3 SAFE hai! Delete nahi hua!
+ * ✅ Sirf HEAD move hua C2 pe
+ * ✅ Master abhi bhi C3 pe point kar raha hai
+ * 
+ * 
+ * ⚠️ DETACHED HEAD STATE:
+ * ------------------------
+ * → HEAD kisi branch pe nahi hai
+ * → Sirf temporarily old code dekh rahe ho
+ * → Changes save nahi honge (unless new branch banao)
+ * 
+ * 
+ * 🔙 WAPAS LATEST PE AANA:
+ * -------------------------
+ * Command: git checkout master
+ * OR:      git checkout main
+ * 
+ * → HEAD wapas latest commit pe aa jayega
+ * → Sab kuch normal ho jayega
+ * 
+ * 
+ * ============================================
+ *         METHOD 2: git switch (NEW WAY)
+ * ============================================
+ * 
+ * Command: git switch --detach <commit-hash>
+ * Example: git switch --detach def456
+ * 
+ * 🔙 WAPAS AANA:
+ * Command: git switch master
+ * 
+ * 
+ * ============================================
+ *         VISUAL COMPARISON
+ * ============================================
+ * 
+ * 
+ *  🔴 git reset --hard (DELETES)
+ *  ──────────────────────────────
+ *  
+ *  BEFORE: [C1]←[C2]←[C3]←HEAD
+ *  AFTER:  [C1]←[C2]←HEAD
+ *                [C3] ❌ GONE FOREVER!
+ * 
+ * 
+ *  🟢 git checkout (SAFE - NO DELETE)
+ *  ────────────────────────────────────
+ *  
+ *  BEFORE: [C1]←[C2]←[C3]←HEAD(master)
+ *  
+ *  AFTER:  [C1]←[C2]←[C3]←(master)
+ *                ↑
+ *              HEAD (detached)
+ *  
+ *  → C3 SAFE! Kuch delete nahi hua!
+ * 
+ * 
+ * ============================================
+ *         STEP-BY-STEP EXAMPLE
+ * ============================================
+ * 
+ * Step 1: Check commits
+ *         git log --oneline
+ *         
+ *         Output:
+ *         ghi789 (HEAD -> master) third commit
+ *         def456 second commit  
+ *         abc123 first commit
+ * 
+ * Step 2: Go to second commit (without deleting)
+ *         git checkout def456
+ *         
+ *         Message: "You are in 'detached HEAD' state..."
+ * 
+ * Step 3: Dekho old code, explore karo
+ *         (Files will show old state)
+ * 
+ * Step 4: Wapas latest pe aao
+ *         git checkout master
+ *         
+ *         → Back to normal! ✅
+ * 
+ * 
+ * ============================================
+ *         QUICK COMPARISON TABLE
+ * ============================================
+ * 
+ * | Command                  | Commits Delete? | Safe? |
+ * |--------------------------|-----------------|-------|
+ * | git checkout <hash>      | ❌ NO           | ✅    |
+ * | git switch --detach      | ❌ NO           | ✅    |
+ * | git reset --soft         | ✅ YES          | ⚠️    |
+ * | git reset --mixed        | ✅ YES          | ⚠️    |
+ * | git reset --hard         | ✅ YES          | 🔴    |
+ * 
+ * 
+ * ============================================
+ *         COMMON COMMANDS SUMMARY
+ * ============================================
+ * 
+ * | Purpose                    | Command                    |
+ * |----------------------------|----------------------------|
+ * | Go back (safe, no delete)  | git checkout <hash>        |
+ * | Return to latest           | git checkout master        |
+ * | Go back (delete commits)   | git reset --hard <hash>    |
+ * | See commit history         | git log --oneline          |
+ * 
+ * 
+ * ============================================
+ *         INTERVIEW QUESTION 💡
+ * ============================================
+ * 
+ * Q: git checkout vs git reset mein kya difference hai?
+ * 
+ * A: 
+ *    git checkout <hash>
+ *    → Sirf HEAD move hota hai
+ *    → Commits safe rehte hain
+ *    → Temporary visit (detached HEAD)
+ *    → git checkout master se wapas aa sakte ho
+ * 
+ *    git reset --hard <hash>
+ *    → HEAD move hota hai
+ *    → Future commits DELETE ho jate hain
+ *    → Permanent change
+ *    → Recovery mushkil hai
  * 
  */
