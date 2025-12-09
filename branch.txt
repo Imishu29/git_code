@@ -12,3 +12,6 @@ Git checkout <branch_name>  : to switch to branch
 git checkout -b <branch_name> : one line cmd to create n enter the branch
 
 to merge change of new branch to main branch come to main branch_name and type git merge branch_name
+
+if teen commit ek hi feature k hai usko ek mai kr k main mai add kr skate taki agr infutur feature delete kre tho kr sakte hai 
+known as squash
