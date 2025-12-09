@@ -61,7 +61,8 @@
             │
           HEAD 👀 (just visiting)
    
-   git checkout master → Wapas! ✅
+   
+   RESET --soft (Dangerous - Delete)
    
 
    ─────────────────────────────────
@@ -69,8 +70,6 @@
    RESET --HARD (Dangerous - Delete)
    ══════════════════════════════════
    
-   git reset --hard def456
-   
-   [C1]───[C2]───HEAD
-            
-          [C3] 💀 DELETED!
+   --soft  → Changes STAGED   ✅ BEST
+   --mixed → Changes UNSTAGED ⚠️ OK  
+   --hard  → Changes DELETED  ❌ RISKY

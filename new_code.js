@@ -452,3 +452,133 @@
  *    → Recovery mushkil hai
  * 
  */
+
+/**
+ * ============================================
+ *    ⏪ git reset --soft (BEST METHOD)
+ * ============================================
+ * 
+ * 🎯 SCENARIO: Purane commit pe jana hai, changes bhi safe rahein
+ * 
+ * Command: git reset --soft <commit-hash>
+ * Example: git reset --soft def456
+ * 
+ * 
+ * ============================================
+ *         KYA HOTA HAI?
+ * ============================================
+ * 
+ * 📌 BEFORE:
+ *   [C1] ←── [C2] ←── [C3] ←── HEAD (master)
+ *   abc123   def456   ghi789
+ * 
+ * 📌 AFTER git reset --soft def456:
+ *   [C1] ←── [C2] ←── HEAD (master)
+ *   abc123   def456
+ * 
+ * 
+ * ✅ HEAD move ho gaya C2 pe
+ * ✅ C3 ke CHANGES staging area mein SAFE hain!
+ * ✅ Agar chahein toh dobara commit kar sakte ho
+ * ✅ Kuch bhi lost nahi hua!
+ * 
+ * 
+ * ============================================
+ *         --soft vs --hard vs checkout
+ * ============================================
+ * 
+ * 
+ *  🟢 git reset --soft (BEST)
+ *  ───────────────────────────
+ *  → HEAD moves ✅
+ *  → Changes STAGED mein safe ✅
+ *  → Re-commit kar sakte ho ✅
+ * 
+ * 
+ *  🔴 git reset --hard (DANGEROUS)
+ *  ─────────────────────────────────
+ *  → HEAD moves ✅
+ *  → Changes DELETE ❌
+ *  → Recovery mushkil ❌
+ * 
+ * 
+ *  🟡 git checkout (Temporary)
+ *  ────────────────────────────
+ *  → HEAD moves ✅
+ *  → Detached HEAD state ⚠️
+ *  → Sirf dekhne ke liye, permanent nahi
+ * 
+ * 
+ * ============================================
+ *         COMPARISON TABLE
+ * ============================================
+ * 
+ * | Command        | HEAD | Staging | Working Dir | Best For        |
+ * |----------------|------|---------|-------------|-----------------|
+ * | --soft         | ✅   | ✅ SAFE | ✅ SAFE     | Re-commit       |
+ * | --mixed        | ✅   | ❌      | ✅ SAFE     | Re-add + commit |
+ * | --hard         | ✅   | ❌      | ❌ DELETE   | Full delete     |
+ * | checkout       | ✅   | -       | -           | Just view       |
+ * 
+ * 
+ * ============================================
+ *         STEP-BY-STEP EXAMPLE
+ * ============================================
+ * 
+ * Step 1: git log --oneline
+ *         
+ *         ghi789 (HEAD -> master) third commit
+ *         def456 second commit  
+ *         abc123 first commit
+ * 
+ * 
+ * Step 2: git reset --soft def456
+ *         
+ *         → HEAD moved to C2
+ * 
+ * 
+ * Step 3: git status
+ *         
+ *         Changes to be committed:
+ *           (C3 ke saare changes yahan dikhenge - STAGED!)
+ * 
+ * 
+ * Step 4: Options ab:
+ * 
+ *         Option A: Dobara commit karo
+ *                   git commit -m "new message"
+ * 
+ *         Option B: Changes modify karo, phir commit
+ *                   (edit files) → git commit -m "updated"
+ * 
+ *         Option C: Changes hatao (agar nahi chahiye)
+ *                   git reset HEAD -- .
+ * 
+ * 
+ * ============================================
+ *         WHY --soft IS BEST? 💡
+ * ============================================
+ * 
+ * 1️⃣ SAFE → Kuch delete nahi hota
+ * 
+ * 2️⃣ FLEXIBLE → Changes staged mein hain
+ *              → Edit kar sakte ho
+ *              → Re-commit kar sakte ho
+ * 
+ * 3️⃣ UNDO POSSIBLE → Galti ho toh fix easy
+ * 
+ * 4️⃣ NO DATA LOSS → Sab kuch recoverable
+ * 
+ * 
+ * ============================================
+ *         QUICK COMMANDS
+ * ============================================
+ * 
+ * | Purpose                    | Command                    |
+ * |----------------------------|----------------------------|
+ * | Go back (changes staged)   | git reset --soft <hash>    |
+ * | Check staged changes       | git status                 |
+ * | Re-commit                  | git commit -m "msg"        |
+ * | See commits                | git log --oneline          |
+ * 
+ */
