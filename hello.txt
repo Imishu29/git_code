@@ -1,1 +1,75 @@
-new hello txt added
+╔═══════════════════════════════════════════════════════════╗
+║           GO BACK & DELETE FUTURE COMMITS                 ║
+╠═══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  CURRENT STATE:                                           ║
+║  [C1] ← [C2] ← [C3] ← HEAD                                ║
+║                                                           ║
+║  COMMAND: git reset --hard <C2-hash>                      ║
+║                                                           ║
+║  RESULT:                                                  ║
+║  [C1] ← [C2] ← HEAD                                       ║
+║         [C3] ❌ DELETED                                   ║
+║                                                           ║
+╠═══════════════════════════════════════════════════════════╣
+║  STEPS:                                                   ║
+║  1. git log --oneline    (find commit hash)               ║
+║  2. git reset --hard abc123                               ║
+║  3. git push --force     (if pushed to remote)            ║
+╚═══════════════════════════════════════════════════════════╝
+
+
+
+╔═══════════════════════════════════════════════════════════╗
+║        GO BACK WITHOUT DELETING COMMITS                   ║
+╠═══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  CURRENT STATE:                                           ║
+║  [C1] ← [C2] ← [C3] ← HEAD (master)                      ║
+║                                                           ║
+║  ✅ SAFE METHOD (No Delete):                              ║
+║  ─────────────────────────────                            ║
+║  git checkout def456                                      ║
+║                                                           ║
+║  RESULT:                                                  ║
+║  [C1] ← [C2] ← [C3] ← master                             ║
+║           ↑                                               ║
+║         HEAD (detached)                                   ║
+║                                                           ║
+║  → All commits SAFE! ✅                                   ║
+║                                                           ║
+║  🔙 WAPAS AANA:                                           ║
+║  git checkout master                                      ║
+║                                                           ║
+╠═══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  🔴 DELETE METHOD (Permanent):                            ║
+║  ─────────────────────────────                            ║
+║  git reset --hard def456                                  ║
+║                                                           ║
+║  → C3 DELETE ho jayega! ❌                                ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+
+   CHECKOUT (Safe - Sirf Dekhna)
+   ══════════════════════════════
+   
+   git checkout def456
+   
+   [C1]───[C2]───[C3]───master
+            │
+          HEAD 👀 (just visiting)
+   
+   
+   RESET --soft (Dangerous - Delete)
+   
+
+   ─────────────────────────────────
+
+   RESET --HARD (Dangerous - Delete)
+   ══════════════════════════════════
+   
+   --soft  → Changes STAGED   ✅ BEST
+   --mixed → Changes UNSTAGED ⚠️ OK  
+   --hard  → Changes DELETED  ❌ RISKY

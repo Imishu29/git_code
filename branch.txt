@@ -1,14 +1,386 @@
-GIT Branch 
+🚀 Git & GitHub - Complete Interview Preparation Guide
+📌 Table of Contents
+Branch Basics
+Branch Commands
+Merging Strategies
+Rebase
+Best Practices
+Essential Commands (98%)
+Advanced Commands (2%)
+Interview Questions
+🌿 Branch Basics
+Why Branches?
+text
 
-In Top Product Based company main branch locked rhti hai 
-phale master name hota tha abb main ho gya hai , 
-brach creating 
+In Top Product-Based Companies:
+├── main/master branch is LOCKED (protected)
+├── Previously called "master" → Now called "main"
+├── Developers work on separate branches
+└── Changes merged via Pull Requests (PR)
+Branch Flow
+text
+
+main (protected - single source of truth)
+  │
+  ├── feature_login
+  ├── feature_payment
+  ├── bugfix_header
+  └── hotfix_security
+🔧 Branch Commands
+Creating & Switching Branches
+Bash
+
+# See all branches
+git branch
+
+# Create new branch
 git branch <branch_name>
 
-git branch to see how many branch are there 
+# Switch to branch
+git checkout <branch_name>
 
-Git checkout <branch_name>  : to switch to branch 
+# Create AND switch (one-liner) ⭐
+git checkout -b <branch_name>
 
-git checkout -b <branch_name> : one line cmd to create n enter the branch
+# Modern way (Git 2.23+)
+git switch <branch_name>
+git switch -c <branch_name>  # create + switch
+Example Workflow
+Bash
 
-to merge change of new branch to main branch come to main branch_name and type git merge branch_name
+# You're on main branch
+git checkout -b feature_login
+
+# Work on your feature...
+git add .
+git commit -m "Added login functionality"
+
+# Switch back to main
+git checkout main
+🔀 Merging Strategies
+1. Regular Merge
+Bash
+
+# Switch to main branch first
+git checkout main
+
+# Merge feature branch
+git merge <branch_name>
+text
+
+Before Merge:
+main:     A---B---C
+               \
+feature:        D---E---F
+
+After Merge:
+main:     A---B---C-----------G (merge commit)
+               \             /
+feature:        D---E---F---
+2. Squash Merge ⭐ (Recommended)
+Use Case: When you have multiple commits for ONE feature and want to combine them into a single commit
+
+Bash
+
+git checkout main
+git merge --squash <branch_name>
+git commit -m "Feature: Login functionality complete"
+text
+
+Before Squash:
+feature:  commit1 → commit2 → commit3 (3 commits for login)
+
+After Squash to main:
+main:     single_commit (all 3 combined)
+Squash - Pros & Cons
+Pros ✅	Cons ❌
+Clean commit history	Loses individual commit details
+Easy to revert entire feature	If reverted, ALL changes gone
+Single commit = Single feature	Can't cherry-pick individual commits
+🔑 Important Rule
+text
+
+After squash merge:
+├── DO NOT delete the parent/feature branch
+├── Keep it for reference
+└── This is called "Squash-Hybrid Approach"
+🔄 Rebase
+Why Rebase?
+Keep your feature branch in sync with main branch
+
+Wrong Way ❌
+Bash
+
+# You're in feature_b branch
+git merge main  # DON'T do this
+Right Way ✅
+Bash
+
+# You're in feature_b branch
+git rebase main
+Visual Example
+text
+
+BEFORE REBASE:
+main:      A---B---C---D (new commits added)
+                \
+feature:         E---F---G (your work)
+
+AFTER REBASE:
+main:      A---B---C---D
+                        \
+feature:                 E'---F'---G' (rebased - timeline fixed!)
+Rebase Command Flow
+Bash
+
+# Step 1: Go to your feature branch
+git checkout feature_b
+
+# Step 2: Rebase onto main
+git rebase main
+
+# Step 3: If conflicts, resolve them, then:
+git add .
+git rebase --continue
+
+# Step 4: Force push (if already pushed before)
+git push --force-with-lease
+✨ Best Practices
+Golden Rules for Product Companies
+text
+
+1. main branch = Single Source of Truth
+   └── Never commit directly to main
+
+2. Every feature = New branch from main
+   └── git checkout -b feature_xyz
+
+3. Keep branch in sync = Use Rebase
+   └── git rebase main (regularly)
+
+4. Merge to main = Use Squash
+   └── git merge --squash feature_xyz
+
+5. Don't delete feature branches immediately
+   └── Keep for reference/rollback
+Workflow Diagram
+text
+
+┌─────────────────────────────────────────────────┐
+│                  MAIN BRANCH                     │
+│            (Protected/Locked)                    │
+└────────────────────┬────────────────────────────┘
+                     │
+        ┌────────────┼────────────┐
+        │            │            │
+        ▼            ▼            ▼
+   ┌─────────┐ ┌─────────┐ ┌─────────┐
+   │Feature A│ │Feature B│ │Feature C│
+   └────┬────┘ └────┬────┘ └────┬────┘
+        │            │            │
+        │ rebase     │ rebase     │ rebase
+        │ regularly  │ regularly  │ regularly
+        │            │            │
+        ▼            ▼            ▼
+   ┌─────────────────────────────────┐
+   │    Squash & Merge via PR        │
+   └─────────────────────────────────┘
+📋 Essential Commands (98%)
+Daily Use Commands
+Bash
+
+# Initialize & Setup
+git init                          # Initialize new repo
+git clone <url>                   # Clone existing repo
+
+# Stage & Commit
+git add <fileName>                # Stage specific file
+git add .                         # Stage all files
+git commit -m "message"           # Commit with message
+git commit -am "message"          # Add + Commit (tracked files only)
+
+# Push & Pull
+git push                          # Push to remote
+git pull                          # Pull from remote
+
+# Status & History
+git status                        # Check current status
+git log                           # View commit history
+git log --oneline                 # Compact history
+
+# Branching
+git branch                        # List branches
+git branch <name>                 # Create branch
+git checkout <name>               # Switch branch
+git checkout -b <name>            # Create + Switch
+
+# Merging
+git merge <branch>                # Regular merge
+git merge --squash <branch>       # Squash merge
+git rebase <branch>               # Rebase
+Quick Reference Card
+Command	Purpose
+git init	Start new repo
+git add .	Stage all changes
+git commit -m ""	Save changes
+git push	Upload to remote
+git pull	Download from remote
+git status	Check status
+git log	View history
+git branch	List/Create branches
+git checkout -b	Create & switch branch
+git merge	Combine branches
+git rebase	Sync with main
+🔬 Advanced Commands (2%)
+Used Occasionally
+Bash
+
+# Undo last commit (keep changes)
+git reset --soft HEAD~1
+
+# Undo last commit (discard changes) ⚠️
+git reset --hard HEAD~1
+
+# Revert a specific commit (creates new commit)
+git revert <commit_hash>
+
+# Pick specific commit from another branch
+git cherry-pick <commit_hash>
+When to Use?
+Command	Use Case
+git revert	Undo changes in shared/public branch (safe)
+git reset	Undo changes in local/private branch
+git cherry-pick	Need specific commit from another branch
+Reset vs Revert
+text
+
+git reset:
+├── Rewrites history
+├── Use for LOCAL branches only
+└── Dangerous for shared branches
+
+git revert:
+├── Creates NEW commit to undo changes
+├── Safe for shared branches
+└── Preserves history
+💼 Interview Questions
+Basic Level
+Q1: What is the difference between git merge and git rebase?
+
+text
+
+Merge: Creates a merge commit, preserves complete history
+Rebase: Rewrites commit history, creates linear timeline
+
+Use merge: For merging feature to main (via PR)
+Use rebase: To sync your branch with main
+Q2: What is git squash?
+
+text
+
+Combines multiple commits into one.
+Useful when feature has many small commits.
+Keeps main branch history clean.
+Q3: How to create and switch to a new branch in one command?
+
+Bash
+
+git checkout -b branch_name
+# OR (modern)
+git switch -c branch_name
+Intermediate Level
+Q4: Your feature branch is 10 commits behind main. How to sync?
+
+Bash
+
+git checkout feature_branch
+git rebase main
+# Resolve conflicts if any
+git push --force-with-lease
+Q5: You committed sensitive data. How to remove it?
+
+Bash
+
+# If not pushed yet
+git reset --soft HEAD~1
+# Remove sensitive file
+git add .
+git commit -m "Clean commit"
+
+# If already pushed - use git revert or contact admin
+Q6: Difference between git reset --soft vs --hard?
+
+text
+
+--soft: Removes commit, keeps changes staged
+--hard: Removes commit AND all changes (DANGEROUS)
+Advanced Level
+Q7: Explain your Git workflow in previous company
+
+text
+
+1. Create branch from main: git checkout -b feature_x
+2. Make commits with meaningful messages
+3. Regularly rebase with main: git rebase main
+4. Push and create Pull Request
+5. After code review, squash & merge to main
+6. Delete remote branch, keep local for reference
+Q8: What is cherry-pick and when to use it?
+
+Bash
+
+# Scenario: Need specific bug fix from another branch
+git cherry-pick <commit_hash>
+
+# Use when:
+# - Need specific commit without merging entire branch
+# - Applying hotfix to multiple branches
+📝 Cheat Sheet
+text
+
+┌────────────────────────────────────────────────────┐
+│                GIT CHEAT SHEET                      │
+├────────────────────────────────────────────────────┤
+│                                                     │
+│  DAILY WORKFLOW:                                    │
+│  ───────────────                                    │
+│  git pull                    # Get latest           │
+│  git checkout -b feature     # New branch           │
+│  git add .                   # Stage changes        │
+│  git commit -m "msg"         # Commit               │
+│  git push                    # Push to remote       │
+│                                                     │
+│  SYNC WITH MAIN:                                    │
+│  ───────────────                                    │
+│  git checkout feature                               │
+│  git rebase main                                    │
+│  git push --force-with-lease                        │
+│                                                     │
+│  MERGE TO MAIN:                                     │
+│  ──────────────                                     │
+│  git checkout main                                  │
+│  git merge --squash feature                         │
+│  git commit -m "Feature complete"                   │
+│  git push                                           │
+│                                                     │
+│  UNDO MISTAKES:                                     │
+│  ──────────────                                     │
+│  git reset --soft HEAD~1     # Undo commit (safe)   │
+│  git revert <hash>           # Undo (public safe)   │
+│  git stash                   # Temporarily save     │
+│                                                     │
+└────────────────────────────────────────────────────┘
+🎯 Summary
+text
+
+Remember these key points:
+
+✅ main = Protected, Single Source of Truth
+✅ Always create feature branches
+✅ Use REBASE to sync with main
+✅ Use SQUASH MERGE to merge to main
+✅ Don't delete branches immediately
+✅ 98% commands = init, add, commit, push, pull, branch, checkout, merge
+✅ 2% commands = reset, revert, cherry-pick (use carefully)
+🌟 Star this repo if it helped you!
+Happy Coding! 🚀
